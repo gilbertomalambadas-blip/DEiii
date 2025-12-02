@@ -1,0 +1,37 @@
+# DEiii
+Comparador de preços entre apps de transporte
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEii - Mobilidade Solidária</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>DEii</h1>
+    <p class="slogan">Mobilidade que conecta, compara e cuida de ti.</p>
+  </header>
+
+  <section class="cadastro">
+    <h2>Cadastro Rápido</h2>
+    <input id="nome" type="text" placeholder="Seu nome">
+    <input id="telefone" type="tel" placeholder="Telefone">
+    <button onclick="cadastrar()">Cadastrar</button>
+    <p id="cadastroMsg"></p>
+  </section>
+
+  <section class="comparador">
+    <h2>Comparar Corridas</h2>
+    <input id="origem" type="text" placeholder="Ponto de partida">
+    <input id="destino" type="text" placeholder="Destino">
+    <button onclick="comparar()">Comparar Preços</button>
+
+    <div id="resultado"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
