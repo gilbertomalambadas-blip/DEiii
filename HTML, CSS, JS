@@ -30,6 +30,97 @@ Comparador de preços entre apps de transporte
     <button onclick="comparar()">Comparar Preços</button>
 
     <div id="resultado"></div>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.slogan {
+  font-size: 14px;
+  color: #ddd;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+}
+
+input {
+  width: 95%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 7px;
+  border: 1px solid #999;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 7px;
+  background: #111;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #333;
+}
+
+#resultado {
+  margin-top: 20px;
+  padding: 15px;
+}
+function cadastrar() {
+  let nome = document.getElementById("nome").value;
+  let tel = document.getElementById("telefone").value;
+
+  if (nome === "" || tel === "") {
+    document.getElementById("cadastroMsg").innerText = "Preencha todos os campos!";
+    return;
+  }
+
+  document.getElementById("cadastroMsg").innerText =
+    "Cadastro concluído! Bem-vindo(a), " + nome + "!";
+}
+
+function comparar() {
+  let origem = document.getElementById("origem").value;
+  let destino = document.getElementById("destino").value;
+
+  if (origem === "" || destino === "") {
+    document.getElementById("resultado").innerHTML =
+      "<p>Preencha origem e destino!</p>";
+    return;
+  }
+
+  // PREÇOS SIMULADOS — depois vamos conectar API de verdade
+  let heetch = (Math.random() * 2000 + 1500).toFixed(0);
+  let yango = (Math.random() * 2000 + 1200).toFixed(0);
+  let ugo = (Math.random() * 2000 + 1000).toFixed(0);
+
+  document.getElementById("resultado").innerHTML = `
+    <h3>Comparação de Preços</h3>
+    <p><b>Heetch:</b> ${heetch} kz</p>
+    <p><b>Yango:</b> ${yango} kz</p>
+    <p><b>UGo:</b> ${ugo} kz</p>
+  `;
+}
+
   </section>
 
   <script src="script.js"></script>
